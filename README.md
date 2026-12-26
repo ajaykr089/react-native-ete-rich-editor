@@ -3,7 +3,84 @@
 
 [![NPM](https://img.shields.io/npm/v/react-native-ete-rich-editor.svg)](https://www.npmjs.com/package/react-native-ete-rich-editor)
 
+> ## 👉 There is a newer editor: [`@editora/react-native`](https://www.npmjs.com/package/@editora/react-native)
+>
+> It is made by the author of this package and replaces it. **Use it for new apps**, and see [Moving to Editora](#moving-to-editora) for an app that uses this one.
+
+<p align="center">
+  <a href="https://editorakit.dev/react-native/"><img src="https://docs.editorakit.dev/img/react-native/editor.gif" width="300" alt="Writing a note with the Editora editor: a heading, bold text, a checklist, a highlighted word and a ticked box"></a>
+</p>
+
+What Editora has that this package does not:
+
+- **Photos** with upload progress, resizing and captions, and videos, recordings and files
+- **Tables and checklists**
+- **Track changes, comments and mentions**
+- **Writing together** in one document
+- **Clean paste** from Word, Google Docs and web pages
+- **Dark mode**, translations, and labels for screen readers
+
+```bash
+npx expo install react-native-webview
+npm install @editora/react-native
+```
+
+[Website](https://editorakit.dev/react-native/) · [Documentation](https://docs.editorakit.dev/docs/react-native/overview) · [Build a notes app](https://docs.editorakit.dev/docs/react-native/build-a-notes-app) · [GitHub](https://github.com/ajaykr089/Editora)
+
+## Moving to Editora
+
+Both editors read and write HTML, so the texts you have saved can be opened as they are. Try some of your own first: Editora cleans the HTML it loads. It needs React 18 and React Native 0.76 or later.
+
+Before:
+
+```jsx
+<RichEditor
+  ref={(r) => (this.richtext = r)}
+  initialContentHTML={html}
+  placeholder="Write something"
+/>
+<RichToolbar getEditor={() => this.richtext} />
+```
+
+After:
+
+```jsx
+import { KeyboardAvoidingView } from 'react-native';
+import { EditoraToolbar, EditoraView, useEditora } from '@editora/react-native';
+
+export function Note({ html, save }) {
+  const editor = useEditora({
+    initialHTML: html,
+    placeholder: 'Write something',
+    onChange: save,
+  });
+
+  return (
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+      <EditoraView editor={editor} />
+      <EditoraToolbar editor={editor} />
+    </KeyboardAvoidingView>
+  );
+}
+```
+
+| This package | Editora |
+|---|---|
+| `initialContentHTML` | `useEditora({ initialHTML })` |
+| `placeholder` | `useEditora({ placeholder })` |
+| `editorInitializedCallback` | `useEditora({ onReady })` |
+| `getContentHtml()` | `editor.getHTML()`, or `onChange` to save as people type |
+| `setContentHTML(html)` | `editor.setHTML(html)` |
+| `focusContentEditor()`, `blurContentEditor()` | `editor.focus()`, `editor.blur()` |
+| `registerToolbar(listener)` | `useEditorState(editor)` |
+| `actions` of `RichToolbar` | `<EditoraToolbar items={['bold', 'italic', 'link']} />` |
+| `onPressAddImage` | `useEditora({ images: { pick, upload } })` |
+
+There are more packages for the same HTML: a [viewer](https://www.npmjs.com/package/@editora/react-native-viewer) without a WebView, [Word, PDF and Markdown files](https://www.npmjs.com/package/@editora/react-native-documents), [AI review](https://www.npmjs.com/package/@editora/react-native-ai-review), a [UI kit](https://www.npmjs.com/package/@editora/react-native-ui) and [icons](https://www.npmjs.com/package/@editora/react-native-icons).
+
 ------
+
+# `react-native-ete-rich-editor`
 
 > A fully functional Rich Text Editor for both Android and iOS
 
